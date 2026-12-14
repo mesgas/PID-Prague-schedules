@@ -49,13 +49,17 @@
           "walking_offset": "Gehzeit-Versatz (Minuten)",
           "live_vehicles": "Show live positions of all vehicles of these lines nearby",
           "headsign_include": "Nur Abfahrten in Richtung anzeigen",
-          "headsign_exclude": "Abfahrten in Richtung ausblenden"
+          "headsign_exclude": "Abfahrten in Richtung ausblenden",
+          "line_include": "Nur diese Linien anzeigen",
+          "line_exclude": "Diese Linien ausblenden"
         },
         "data_description": {
           "walking_offset": "Versatz zur Kompensation der Gehstrecke zur Haltestelle (positiv = zukünftige Abfahrten anzeigen, negativ = vergangene Abfahrten anzeigen)",
           "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card",
           "headsign_include": "Optional. Zielhaltestellen, durch Kommas getrennt (Groß-/Kleinschreibung und Akzente werden ignoriert). Es bleiben nur Abfahrten, deren Ziel einen dieser Begriffe enthält, z. B. „Praha“ für Züge in Richtung Stadtzentrum.",
-          "headsign_exclude": "Optional. Zielhaltestellen, durch Kommas getrennt, die ausgeblendet werden sollen, z. B. „Kolín, Úvaly“."
+          "headsign_exclude": "Optional. Zielhaltestellen, durch Kommas getrennt, die ausgeblendet werden sollen, z. B. „Kolín, Úvaly“.",
+          "line_include": "Optional. Liniennamen, durch Kommas getrennt, z. B. „S1“. Nur diese Linien bleiben; der ganze Name muss übereinstimmen („S1“ passt nicht auf „S10“). Nützlich, wenn zwei Linien zum selben Ziel nicht beide an Ihrer Station halten.",
+          "line_exclude": "Optional. Liniennamen, durch Kommas getrennt, die ausgeblendet werden sollen, z. B. „R42“."
         }
       }
     }

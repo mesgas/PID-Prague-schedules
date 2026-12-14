@@ -23,25 +23,36 @@ def parse_terms(value: str | None) -> list[str]:
     return [term for term in (fold(part.strip()) for part in re.split(r"[,;]", value)) if term]
 
 
-def filter_departures_by_headsign(
+def filter_departures(
     departures: list[dict[str, Any]],
     include: list[str],
     exclude: list[str],
+    line_include: list[str] | None = None,
+    line_exclude: list[str] | None = None,
     limit: int | None = None,
 ) -> list[dict[str, Any]]:
-    """Keep the raw API departures whose destination (trip.headsign) matches the filters.
+    """Keep the raw API departures that match the destination and line filters.
 
-    `include`: if non-empty, the headsign must contain at least one of the terms.
-    `exclude`: the headsign must contain none of them. Terms are already folded
-    (see parse_terms); matching is a plain substring test, so "praha" covers
-    "Praha hl.n." and "Praha Masarykovo nádraží" alike.
+    Destination (trip.headsign): `include`, if non-empty, must have at least one of its
+    terms contained in the headsign, `exclude` none of them. Terms are already folded
+    (see parse_terms), so "praha" covers "Praha hl.n." and "Praha Masarykovo nádraží".
+
+    Line (route.short_name): same idea but the whole line name has to be equal, not just
+    contained, otherwise "S1" would also let "S10" through.
     """
+    line_include = line_include or []
+    line_exclude = line_exclude or []
     kept: list[dict[str, Any]] = []
     for departure in departures:
         headsign = fold(str((departure.get("trip") or {}).get("headsign") or ""))
+        line = fold(str((departure.get("route") or {}).get("short_name") or ""))
         if include and not any(term in headsign for term in include):
             continue
         if exclude and any(term in headsign for term in exclude):
+            continue
+        if line_include and line not in line_include:
+            continue
+        if line_exclude and line in line_exclude:
             continue
         kept.append(departure)
         if limit is not None and len(kept) >= limit:

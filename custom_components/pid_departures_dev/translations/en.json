@@ -59,14 +59,18 @@
           "track_vehicle": "Track live position of the next vehicle",
           "live_vehicles": "Show live positions of all vehicles of these lines nearby",
           "headsign_include": "Show only departures heading to",
-          "headsign_exclude": "Hide departures heading to"
+          "headsign_exclude": "Hide departures heading to",
+          "line_include": "Show only these lines",
+          "line_exclude": "Hide these lines"
         },
         "data_description": {
           "walking_offset": "Offset to compensate for walking distance to stop (positive = show future departures, negative = show past departures)",
           "track_vehicle": "Adds a device tracker showing the GPS position of the next vehicle due at this stop",
           "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card",
           "headsign_include": "Optional. Destination names separated by commas (as shown on the board; case and accents are ignored). Only departures whose destination contains one of them are kept, e.g. \"Praha\" to see only the trains towards the city centre.",
-          "headsign_exclude": "Optional. Destination names separated by commas to leave out, e.g. \"Kolín, Úvaly\"."
+          "headsign_exclude": "Optional. Destination names separated by commas to leave out, e.g. \"Kolín, Úvaly\".",
+          "line_include": "Optional. Line names separated by commas, e.g. \"S1\". Only these lines are kept; the whole name has to match (\"S1\" does not match \"S10\"). Useful when two lines going to the same destination don't both stop at your station.",
+          "line_exclude": "Optional. Line names separated by commas to leave out, e.g. \"R42\"."
         }
       },
       "advanced": {

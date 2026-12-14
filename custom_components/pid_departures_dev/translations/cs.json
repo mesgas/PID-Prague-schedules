@@ -49,13 +49,17 @@
           "walking_offset": "Časový posun pro chůzi (minuty)",
           "live_vehicles": "Show live positions of all vehicles of these lines nearby",
           "headsign_include": "Zobrazit jen odjezdy směrem do",
-          "headsign_exclude": "Skrýt odjezdy směrem do"
+          "headsign_exclude": "Skrýt odjezdy směrem do",
+          "line_include": "Zobrazit jen tyto linky",
+          "line_exclude": "Skrýt tyto linky"
         },
         "data_description": {
           "walking_offset": "Posun pro kompenzaci vzdálenosti chůze k zastávce (kladné = zobrazí budoucí odjezdy, záporné = zobrazí minulé odjezdy)",
           "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card",
           "headsign_include": "Volitelné. Názvy cílových zastávek oddělené čárkou (na velikosti písmen a diakritice nezáleží). Zůstanou jen odjezdy, jejichž cíl obsahuje některý z nich, např. „Praha“ pro vlaky směrem do centra.",
-          "headsign_exclude": "Volitelné. Názvy cílových zastávek oddělené čárkou, které se mají vynechat, např. „Kolín, Úvaly“."
+          "headsign_exclude": "Volitelné. Názvy cílových zastávek oddělené čárkou, které se mají vynechat, např. „Kolín, Úvaly“.",
+          "line_include": "Volitelné. Názvy linek oddělené čárkou, např. „S1“. Zůstanou jen tyto linky; název se musí shodovat celý („S1“ neodpovídá „S10“). Hodí se, když dvě linky jedoucí do stejného cíle nezastavují obě ve vaší stanici.",
+          "line_exclude": "Volitelné. Názvy linek oddělené čárkou, které se mají vynechat, např. „R42“."
         }
       }
     }

@@ -26,6 +26,8 @@ from .const import (
     CONF_HEADSIGN_EXCLUDE,
     CONF_HEADSIGN_INCLUDE,
     CONF_ID_TYPE,
+    CONF_LINE_EXCLUDE,
+    CONF_LINE_INCLUDE,
     CONF_LIVE_VEHICLES,
     CONF_MODE,
     CONF_ORDER,
@@ -44,7 +46,7 @@ from .const import (
     SCAN_INTERVAL,
 )
 from .errors import CannotConnect, StopNotFound, WrongApiKey
-from .hub import DepartureData, VehiclePosition, filter_departures_by_headsign, parse_terms
+from .hub import DepartureData, VehiclePosition, filter_departures, parse_terms
 from .translate import async_translate_text
 
 _LOGGER = logging.getLogger(__name__)
@@ -122,6 +124,8 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
         self.append_headsigns_limit: int | None = self._option(CONF_APPEND_HEADSIGNS_LIMIT, None)
         self.headsign_include: list[str] = parse_terms(self._option(CONF_HEADSIGN_INCLUDE, ""))
         self.headsign_exclude: list[str] = parse_terms(self._option(CONF_HEADSIGN_EXCLUDE, ""))
+        self.line_include: list[str] = parse_terms(self._option(CONF_LINE_INCLUDE, ""))
+        self.line_exclude: list[str] = parse_terms(self._option(CONF_LINE_EXCLUDE, ""))
         self.translate_agent: str | None = self._option(CONF_TRANSLATE_AGENT, None) or None
         self.translate_language: str = self._option(CONF_TRANSLATE_LANGUAGE, "") or hass.config.language
         self.last_updated: datetime | None = None
@@ -143,7 +147,12 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
 
     @property
     def _direction_filtered(self) -> bool:
-        return bool(self.headsign_include or self.headsign_exclude)
+        return bool(
+            self.headsign_include
+            or self.headsign_exclude
+            or self.line_include
+            or self.line_exclude
+        )
 
     def _fetch_limit(self, wanted: int) -> int:
         """How many departures to ask the API for to end up with `wanted` after filtering."""
@@ -159,8 +168,13 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
     ) -> list[dict[str, Any]]:
         if not self._direction_filtered:
             return departures
-        return filter_departures_by_headsign(
-            departures, self.headsign_include, self.headsign_exclude, limit=wanted
+        return filter_departures(
+            departures,
+            self.headsign_include,
+            self.headsign_exclude,
+            self.line_include,
+            self.line_exclude,
+            limit=wanted,
         )
 
     async def _async_update_data(self) -> BoardData:

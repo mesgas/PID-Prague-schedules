@@ -20,6 +20,8 @@ from .const import (
     CONF_HEADSIGN_EXCLUDE,
     CONF_HEADSIGN_INCLUDE,
     CONF_ID_TYPE,
+    CONF_LINE_EXCLUDE,
+    CONF_LINE_INCLUDE,
     CONF_MODE,
     CONF_ORDER,
     CONF_SKIP,
@@ -311,6 +313,12 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             ): str,
             vol.Optional(
                 CONF_HEADSIGN_EXCLUDE, default=current(CONF_HEADSIGN_EXCLUDE, "")
+            ): str,
+            vol.Optional(
+                CONF_LINE_INCLUDE, default=current(CONF_LINE_INCLUDE, "")
+            ): str,
+            vol.Optional(
+                CONF_LINE_EXCLUDE, default=current(CONF_LINE_EXCLUDE, "")
             ): str,
         })
 

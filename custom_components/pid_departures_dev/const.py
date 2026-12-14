@@ -59,6 +59,8 @@ CONF_TRANSLATE_AGENT = "translate_agent"
 CONF_TRANSLATE_LANGUAGE = "translate_language"
 CONF_HEADSIGN_INCLUDE = "headsign_include"
 CONF_HEADSIGN_EXCLUDE = "headsign_exclude"
+CONF_LINE_INCLUDE = "line_include"
+CONF_LINE_EXCLUDE = "line_exclude"
 
 # When a destination filter is on, the API can't do it for us, so more departures than wanted
 # are requested and filtered afterwards (otherwise e.g. "5 departures" at a station where

@@ -61,7 +61,9 @@ If your Golemio API key stops working (e.g. it expired), Home Assistant will pro
 
 At a station served in both directions (a suburban rail stop, say) you may only want the departures going one way. Under **Configure** there are two optional fields, **Show only departures heading to** and **Hide departures heading to**: comma-separated destination names, matched against the destination shown on the board. Case and accents are ignored and a name only has to be *contained* in the destination, so `Praha` keeps `Praha hl.n.` and `Praha Masarykovo nádraží` alike (trains towards the city centre from Praha-Klánovice), while `Kolín, Úvaly` in the hide field drops the other direction. Both can be combined.
 
-The filter is applied after the departures are fetched, so the integration asks Golemio for several times as many as you want to display (up to 200) and keeps the first ones that match; the number of departures you configured is still what you get, as long as enough matching trains are scheduled. It applies to the sensors, the calendar and the card alike.
+When the destination isn't enough (two lines go to the same place but only one stops at your station, e.g. `S1` and `R42` both towards Kolín), use **Show only these lines** / **Hide these lines** instead, or on top: comma-separated line names such as `S1` or `R42`. Unlike destinations, a line must match as a whole (`S1` does not let `S10` through). All four fields can be combined.
+
+The filters are applied after the departures are fetched, so the integration asks Golemio for several times as many as you want to display (up to 200) and keeps the first ones that match; the number of departures you configured is still what you get, as long as enough matching trains are scheduled. It applies to the sensors, the calendar and the card alike.
 
 ### Live vehicle positions
 
