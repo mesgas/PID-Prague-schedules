@@ -47,11 +47,15 @@
           "departures_number": "Anzahl der anzuzeigenden Abfahrten",
           "cal_events_number": "Anzahl der Kalendertermine für zu erstellende Abfahrten",
           "walking_offset": "Gehzeit-Versatz (Minuten)",
-          "live_vehicles": "Show live positions of all vehicles of these lines nearby"
+          "live_vehicles": "Show live positions of all vehicles of these lines nearby",
+          "headsign_include": "Nur Abfahrten in Richtung anzeigen",
+          "headsign_exclude": "Abfahrten in Richtung ausblenden"
         },
         "data_description": {
           "walking_offset": "Versatz zur Kompensation der Gehstrecke zur Haltestelle (positiv = zukünftige Abfahrten anzeigen, negativ = vergangene Abfahrten anzeigen)",
-          "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card"
+          "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card",
+          "headsign_include": "Optional. Zielhaltestellen, durch Kommas getrennt (Groß-/Kleinschreibung und Akzente werden ignoriert). Es bleiben nur Abfahrten, deren Ziel einen dieser Begriffe enthält, z. B. „Praha“ für Züge in Richtung Stadtzentrum.",
+          "headsign_exclude": "Optional. Zielhaltestellen, durch Kommas getrennt, die ausgeblendet werden sollen, z. B. „Kolín, Úvaly“."
         }
       }
     }

@@ -3,9 +3,50 @@ from __future__ import annotations
 from attrs import asdict, converters, define, field, fields
 from datetime import datetime
 from functools import reduce
+import re
 from typing import Any
+import unicodedata
 
 from .const import RouteType
+
+
+def fold(text: str) -> str:
+    """Lowercase and strip accents, so "praha" matches "Praha" and "klanovice" "Klánovice"."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+def parse_terms(value: str | None) -> list[str]:
+    """Split a comma/semicolon separated option into folded, non-empty search terms."""
+    if not value:
+        return []
+    return [term for term in (fold(part.strip()) for part in re.split(r"[,;]", value)) if term]
+
+
+def filter_departures_by_headsign(
+    departures: list[dict[str, Any]],
+    include: list[str],
+    exclude: list[str],
+    limit: int | None = None,
+) -> list[dict[str, Any]]:
+    """Keep the raw API departures whose destination (trip.headsign) matches the filters.
+
+    `include`: if non-empty, the headsign must contain at least one of the terms.
+    `exclude`: the headsign must contain none of them. Terms are already folded
+    (see parse_terms); matching is a plain substring test, so "praha" covers
+    "Praha hl.n." and "Praha Masarykovo nádraží" alike.
+    """
+    kept: list[dict[str, Any]] = []
+    for departure in departures:
+        headsign = fold(str((departure.get("trip") or {}).get("headsign") or ""))
+        if include and not any(term in headsign for term in include):
+            continue
+        if exclude and any(term in headsign for term in exclude):
+            continue
+        kept.append(departure)
+        if limit is not None and len(kept) >= limit:
+            break
+    return kept
 
 
 # Based on PID Departure Board schema in https://api.golemio.cz/pid/docs/openapi/.

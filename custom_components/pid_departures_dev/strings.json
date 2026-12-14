@@ -57,12 +57,16 @@
           "cal_events_number": "Number of calendar events for departures to be created",
           "walking_offset": "Walking time offset (minutes)",
           "track_vehicle": "Track live position of the next vehicle",
-          "live_vehicles": "Show live positions of all vehicles of these lines nearby"
+          "live_vehicles": "Show live positions of all vehicles of these lines nearby",
+          "headsign_include": "Show only departures heading to",
+          "headsign_exclude": "Hide departures heading to"
         },
         "data_description": {
           "walking_offset": "Offset to compensate for walking distance to stop (positive = show future departures, negative = show past departures)",
           "track_vehicle": "Adds a device tracker showing the GPS position of the next vehicle due at this stop",
-          "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card"
+          "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card",
+          "headsign_include": "Optional. Destination names separated by commas (as shown on the board; case and accents are ignored). Only departures whose destination contains one of them are kept, e.g. \"Praha\" to see only the trains towards the city centre.",
+          "headsign_exclude": "Optional. Destination names separated by commas to leave out, e.g. \"Kolín, Úvaly\"."
         }
       },
       "advanced": {

@@ -47,11 +47,15 @@
           "departures_number": "Vyber počet odjezdů k zobrazení",
           "cal_events_number": "Počet kalendářních událostí odjezdů",
           "walking_offset": "Časový posun pro chůzi (minuty)",
-          "live_vehicles": "Show live positions of all vehicles of these lines nearby"
+          "live_vehicles": "Show live positions of all vehicles of these lines nearby",
+          "headsign_include": "Zobrazit jen odjezdy směrem do",
+          "headsign_exclude": "Skrýt odjezdy směrem do"
         },
         "data_description": {
           "walking_offset": "Posun pro kompenzaci vzdálenosti chůze k zastávce (kladné = zobrazí budoucí odjezdy, záporné = zobrazí minulé odjezdy)",
-          "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card"
+          "live_vehicles": "Adds a sensor with the GPS position of every vehicle of the lines serving this stop within 3 km, refreshed every 15 seconds, for the map of the dashboard card",
+          "headsign_include": "Volitelné. Názvy cílových zastávek oddělené čárkou (na velikosti písmen a diakritice nezáleží). Zůstanou jen odjezdy, jejichž cíl obsahuje některý z nich, např. „Praha“ pro vlaky směrem do centra.",
+          "headsign_exclude": "Volitelné. Názvy cílových zastávek oddělené čárkou, které se mají vynechat, např. „Kolín, Úvaly“."
         }
       }
     }

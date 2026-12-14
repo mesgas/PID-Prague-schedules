@@ -57,6 +57,12 @@ The number of departures, number of calendar events, the walking-time offset, an
 
 If your Golemio API key stops working (e.g. it expired), Home Assistant will prompt you to re-authenticate; just enter a new key and the board reloads automatically.
 
+### Filtering by direction
+
+At a station served in both directions (a suburban rail stop, say) you may only want the departures going one way. Under **Configure** there are two optional fields, **Show only departures heading to** and **Hide departures heading to**: comma-separated destination names, matched against the destination shown on the board. Case and accents are ignored and a name only has to be *contained* in the destination, so `Praha` keeps `Praha hl.n.` and `Praha Masarykovo nádraží` alike (trains towards the city centre from Praha-Klánovice), while `Kolín, Úvaly` in the hide field drops the other direction. Both can be combined.
+
+The filter is applied after the departures are fetched, so the integration asks Golemio for several times as many as you want to display (up to 200) and keeps the first ones that match; the number of departures you configured is still what you get, as long as enough matching trains are scheduled. It applies to the sensors, the calendar and the card alike.
+
 ### Live vehicle positions
 
 With **Show live positions of all vehicles of these lines nearby** enabled (the default, under **Configure**), each board gets a *Live vehicles* sensor. Every 15 seconds it asks Golemio's `/v2/public/vehiclepositions` - in a single request - for every vehicle of the routes currently on the board within 3 km of the stop. The state is how many there are; the `vehicles` attribute lists them with `route`, `route_type`, `latitude`, `longitude`, `bearing`, `delay` (seconds), `state` (`on_track` / `at_stop`), `trip_id`, `vehicle_id`, `headsign` and `to_stop` (true for the trips on this board's departures). Metro trains are reported as the track segment they are on; the sensor gives its centre. The list is kept out of the recorder, so it does not grow the database. A failed poll keeps the last known positions instead of emptying the list.

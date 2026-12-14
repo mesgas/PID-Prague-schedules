@@ -57,6 +57,15 @@ CONF_AIR_CONDITION = "air_condition"
 CONF_APPEND_HEADSIGNS_LIMIT = "append_headsigns_limit"
 CONF_TRANSLATE_AGENT = "translate_agent"
 CONF_TRANSLATE_LANGUAGE = "translate_language"
+CONF_HEADSIGN_INCLUDE = "headsign_include"
+CONF_HEADSIGN_EXCLUDE = "headsign_exclude"
+
+# When a destination filter is on, the API can't do it for us, so more departures than wanted
+# are requested and filtered afterwards (otherwise e.g. "5 departures" at a station where
+# half the trains go the other way would come back as 2 or 3).
+DIRECTION_FILTER_OVERFETCH: Final = 6
+DIRECTION_FILTER_MIN_FETCH: Final = 30
+DIRECTION_FILTER_MAX_FETCH: Final = 200
 
 MODE_OPTIONS: Final = ["departures", "arrivals", "mixed"]
 ORDER_OPTIONS: Final = ["real", "timetable"]

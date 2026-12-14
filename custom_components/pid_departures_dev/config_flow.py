@@ -17,6 +17,8 @@ from .const import (
     CONF_CAL_EVENTS_NUM,
     CONF_DEP_NUM,
     CONF_FILTER,
+    CONF_HEADSIGN_EXCLUDE,
+    CONF_HEADSIGN_INCLUDE,
     CONF_ID_TYPE,
     CONF_MODE,
     CONF_ORDER,
@@ -304,6 +306,12 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             vol.Optional(
                 CONF_LIVE_VEHICLES, default=current(CONF_LIVE_VEHICLES, True)
             ): bool,
+            vol.Optional(
+                CONF_HEADSIGN_INCLUDE, default=current(CONF_HEADSIGN_INCLUDE, "")
+            ): str,
+            vol.Optional(
+                CONF_HEADSIGN_EXCLUDE, default=current(CONF_HEADSIGN_EXCLUDE, "")
+            ): str,
         })
 
         return self.async_show_form(step_id="init", data_schema=data_schema)

@@ -23,6 +23,8 @@ from .const import (
     CONF_CAL_EVENTS_NUM,
     CONF_DEP_NUM,
     CONF_FILTER,
+    CONF_HEADSIGN_EXCLUDE,
+    CONF_HEADSIGN_INCLUDE,
     CONF_ID_TYPE,
     CONF_LIVE_VEHICLES,
     CONF_MODE,
@@ -32,6 +34,9 @@ from .const import (
     CONF_TRANSLATE_AGENT,
     CONF_TRANSLATE_LANGUAGE,
     CONF_WALKING_OFFSET,
+    DIRECTION_FILTER_MAX_FETCH,
+    DIRECTION_FILTER_MIN_FETCH,
+    DIRECTION_FILTER_OVERFETCH,
     DOMAIN,
     LIVE_VEHICLES_INTERVAL,
     LIVE_VEHICLES_MAX,
@@ -39,7 +44,7 @@ from .const import (
     SCAN_INTERVAL,
 )
 from .errors import CannotConnect, StopNotFound, WrongApiKey
-from .hub import DepartureData, VehiclePosition
+from .hub import DepartureData, VehiclePosition, filter_departures_by_headsign, parse_terms
 from .translate import async_translate_text
 
 _LOGGER = logging.getLogger(__name__)
@@ -115,6 +120,8 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
         self.skip: list[str] = self._option(CONF_SKIP, [])
         self.air_condition: bool | None = self._option(CONF_AIR_CONDITION, None)
         self.append_headsigns_limit: int | None = self._option(CONF_APPEND_HEADSIGNS_LIMIT, None)
+        self.headsign_include: list[str] = parse_terms(self._option(CONF_HEADSIGN_INCLUDE, ""))
+        self.headsign_exclude: list[str] = parse_terms(self._option(CONF_HEADSIGN_EXCLUDE, ""))
         self.translate_agent: str | None = self._option(CONF_TRANSLATE_AGENT, None) or None
         self.translate_language: str = self._option(CONF_TRANSLATE_LANGUAGE, "") or hass.config.language
         self.last_updated: datetime | None = None
@@ -134,6 +141,28 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
         """
         return timedelta(minutes=-self.walking_offset)
 
+    @property
+    def _direction_filtered(self) -> bool:
+        return bool(self.headsign_include or self.headsign_exclude)
+
+    def _fetch_limit(self, wanted: int) -> int:
+        """How many departures to ask the API for to end up with `wanted` after filtering."""
+        if not self._direction_filtered:
+            return wanted
+        return min(
+            max(wanted * DIRECTION_FILTER_OVERFETCH, DIRECTION_FILTER_MIN_FETCH),
+            DIRECTION_FILTER_MAX_FETCH,
+        )
+
+    def _apply_direction_filter(
+        self, departures: list[dict[str, Any]], wanted: int
+    ) -> list[dict[str, Any]]:
+        if not self._direction_filtered:
+            return departures
+        return filter_departures_by_headsign(
+            departures, self.headsign_include, self.headsign_exclude, limit=wanted
+        )
+
     async def _async_update_data(self) -> BoardData:
         """Fetch the latest departure board data from the API."""
         try:
@@ -141,7 +170,7 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
                 self._session,
                 self.api_key,
                 self.stop_id,
-                self.conn_num,
+                self._fetch_limit(self.conn_num),
                 time_before=self._walking_offset_timedelta,
                 id_type=self.id_type,
                 mode=self.mode,
@@ -157,6 +186,8 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
             raise UpdateFailed(f"Stop {self.stop_id} was not found by the API") from err
         except CannotConnect as err:
             raise UpdateFailed("Error communicating with the API") from err
+
+        data["departures"] = self._apply_direction_filter(data["departures"], self.conn_num)
 
         self.last_updated = dt_util.now()
 
@@ -206,14 +237,16 @@ class PIDDepartureUpdateCoordinator(DataUpdateCoordinator[BoardData]):
             self._session,
             self.api_key,
             self.stop_id,
-            limit,
+            self._fetch_limit(limit),
             time_before=time_before,
             time_after=time_after,
             id_type=self.id_type,
         )
         return [
             DepartureData.from_api(dep)
-            for dep in cast(list[dict[str, Any]], data["departures"])
+            for dep in self._apply_direction_filter(
+                cast(list[dict[str, Any]], data["departures"]), limit
+            )
         ]
 
     # Convenience accessors used by the entities. -------------------------
